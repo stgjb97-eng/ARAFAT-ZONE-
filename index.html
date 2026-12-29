@@ -1,27 +1,46 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arafat Zone</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"></head><body><main>
-<header><img src="logo.png" alt=""><div><b id="name">Arafat Zone</b><div class="muted">OFFICIAL WEBSITE</div></div></header>
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arafat Zone</title><link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Instrument+Serif:ital@1&family=Orbitron:wght@700&display=swap"><link rel="stylesheet" href="style.css"></head><body class="home">
+<header class="top"><img src="logo.png" alt=""><div><b><span id="name">Arafat Zone</span> <i class="tick">✓</i></b><div class="muted">OFFICIAL WEBSITE</div></div></header>
+<main>
+<p class="eyebrow">WELCOME TO OUR WEBSITE</p>
+<h1 id="title">Arafat Zone</h1>
+<p class="role">Premium Apps • One Tap Away</p>
+<p class="lead" id="tag">সব অ্যাপ এক জায়গায়, সিরিয়াল অনুযায়ী সাজানো।</p>
 <img class="banner" src="banner.png" alt="Arafat Zone">
-<p class="muted" id="tag" style="text-align:center;margin-bottom:14px">Premium Apps • One Tap Away</p>
 <div class="social" id="social"></div>
-<h2>APPS</h2><div id="apps"><p class="muted">Loading…</p></div>
+<a class="video" id="video" target="_blank" rel="noopener" hidden><span class="play">▶</span><span><small>● OFFICIAL VIDEO</small><b>Watch this video</b><em>Tap anywhere to play</em></span></a>
+<div class="code"><div class="bar"><i></i><i></i><i></i><span>arafat-zone.js</span></div><pre>const zone = {
+  name: <s id="jsname">"Arafat Zone"</s>,
+  apps: [<s>"APK"</s>, <s>"Tools"</s>],
+  free: <s>true</s>,
+};</pre></div>
+<h2 class="title">RESOURCE</h2>
+<div class="resource"><span class="ribbon">APK</span><span class="pill">● 100% Free</span><h3>Premium Apps</h3><div class="orb">📱</div><button class="view big" onclick="list.showModal()">VIEW 👁</button></div>
 </main>
-<dialog id="dlg"><h3>🔒 আনলক করতে স্টেপগুলো পূরণ করুন</h3><div id="steps"></div><a class="btn" id="dl" rel="noopener">⬇ Download APK</a><button class="btn alt" onclick="dlg.close()">বন্ধ করুন</button></dialog>
+<dialog id="notice" class="glass center"><button class="x" onclick="notice.close()">✕</button><div class="plane"><img src="telegram.png" alt=""></div><h3>Join Community</h3>
+<p>Get new apps and updates first. Join our official Telegram channel.</p>
+<p>নতুন অ্যাপ ও আপডেট সবার আগে পেতে আমাদের অফিসিয়াল টেলিগ্রাম চ্যানেলে জয়েন করুন। কোনো সমস্যা হলে সেখানেই সাহায্য পাবেন।</p>
+<div class="two" id="joins"></div><label><input type="checkbox" id="hide"> Don't show this again</label></dialog>
+<dialog id="list" class="glass"><button class="x" onclick="list.close()">✕</button><h3>VERSION</h3><div id="apps"><p class="muted">Loading…</p></div></dialog>
+<dialog id="dlg" class="glass"><button class="x" onclick="dlg.close()">✕</button><h3 id="appname"></h3><p class="muted">🔒 আনলক করতে নিচের সবগুলো সাবস্ক্রাইব / ফলো করুন</p><div id="steps"></div><a class="btn" id="dl" rel="noopener">⬇ Download APK</a></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
-const $=id=>document.getElementById(id),P=['telegram','youtube','tiktok','whatsapp','instagram'];
+const $=id=>document.getElementById(id),P=['telegram','youtube','tiktok','whatsapp','instagram','facebook'];
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const safe=u=>/^https:\/\//i.test(u||'')?u:'';
 const label=p=>({youtube:'YouTube',tiktok:'TikTok',whatsapp:'WhatsApp'}[p]||p[0].toUpperCase()+p.slice(1));
-let cfg={},apps=[];
+let cfg={},apps=[],turn=0;
+const handle=(p,u)=>{try{const h=new URL(u).pathname.split('/').filter(Boolean).pop()||'';return /^@?[a-z_][\w.]{2,}$/i.test(h)&&!['channel','share','profile.php'].includes(h)?'@'+h.replace('@',''):'Follow us'}catch(e){return 'Follow us'}};
 function unlock(i){
   const a=apps[i],list=P.filter(p=>safe(cfg[p]));
   let left=list.length;
-  const dl=$('dl'),open=()=>{dl.href=safe(a.url);dl.style.opacity=1};
+  const me=++turn;
+  $('appname').textContent=a.name;
+  const dl=$('dl'),open=()=>{if(me!==turn)return;dl.href=safe(a.url);dl.style.opacity=1};
   dl.removeAttribute('href');dl.style.opacity=.4;$('steps').innerHTML='';
   list.forEach(p=>{
     const b=document.createElement('button');b.className='step';
-    b.innerHTML=`<img src="${p}.png" alt=""><span>${label(p)} — Tap to follow</span>`;
+    b.innerHTML=`<img src="${p}.png" alt=""><span>${label(p)} — ${p==='youtube'?'Subscribe':p==='telegram'||p==='whatsapp'?'Join':'Follow'} করুন</span>`;
     b.onclick=()=>{window.open(cfg[p],'_blank','noopener');if(b.dataset.x)return;b.dataset.x=1;
       setTimeout(()=>{b.classList.add('done');b.lastChild.textContent=label(p)+' ✔';if(!--left)open()},5000)};
     $('steps').append(b);
@@ -33,13 +52,21 @@ function unlock(i){
   try{
     const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
     const s=await db.from('settings').select('data').eq('id',1).maybeSingle();
-    const r=await db.from('apps').select('*').order('id',{ascending:false});
+    const r=await db.from('apps').select('*').order('id',{ascending:true});
     if(s.error||r.error)throw 1;
     cfg=s.data?.data||{};apps=r.data;
-    if(cfg.name){$('name').textContent=cfg.name;document.title=cfg.name}
+    if(cfg.name){$('name').textContent=$('title').textContent=document.title=cfg.name;$('jsname').textContent=JSON.stringify(cfg.name)}
     if(cfg.tagline)$('tag').textContent=cfg.tagline;
-    $('social').innerHTML=P.filter(p=>safe(cfg[p])).map(p=>`<a href="${esc(cfg[p])}" target="_blank" rel="noopener"><img src="${p}.png" alt=""><b>${label(p)}</b></a>`).join('');
-    $('apps').innerHTML=apps.map((a,i)=>`<div class="card"><img src="${esc(safe(a.icon)||'logo.png')}" alt=""><h3>${esc(a.name)}</h3><div class="muted">${esc(a.version)}</div><p>${esc(a.description)}</p><button class="btn" onclick="unlock(${i})">VIEW / DOWNLOAD</button></div>`).join('')||'<p class="muted">এখনো কোনো অ্যাপ যোগ করা হয়নি।</p>';
+    $('social').innerHTML=P.filter(p=>safe(cfg[p])).map(p=>`<a class="${p}" href="${esc(cfg[p])}" target="_blank" rel="noopener"><img src="${p}.png" alt=""><span><b>${p==='telegram'?'Join Telegram Channel':label(p)}</b><small>${esc(handle(p,cfg[p]))}</small></span><i>↗</i></a>`).join('');
+    if(safe(cfg.video)){$('video').href=cfg.video;$('video').hidden=false}
+    $('apps').innerHTML=apps.map((a,i)=>`<div class="row"><img src="${esc(safe(a.icon)||'logo.png')}" alt=""><div><b>${esc(a.name)}</b><small>${esc([a.version,a.description].filter(Boolean).join(' • '))}</small></div><button class="view" onclick="unlock(${i})">VIEW 👁</button></div>`).join('')||'<p class="muted">এখনো কোনো অ্যাপ যোগ করা হয়নি।</p>';
+    const joins=['telegram','youtube'].filter(p=>safe(cfg[p]));
+    let hidden=false;try{hidden=localStorage.getItem('noNotice')==='1'}catch(e){}
+    if(joins.length&&!hidden){
+      $('joins').innerHTML=joins.map(p=>`<a href="${esc(cfg[p])}" target="_blank" rel="noopener">${label(p).toUpperCase()} <img src="${p}.png" alt=""></a>`).join('');
+      $('hide').onchange=e=>{try{localStorage.setItem('noNotice',e.target.checked?'1':'')}catch(x){}};
+      $('notice').showModal();
+    }
   }catch(e){$('apps').innerHTML='<p class="muted">ডেটা লোড হয়নি। config.js ও Supabase সেটআপ দেখুন।</p>'}
 })();
 </script></body></html>
