@@ -1,0 +1,45 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arafat Zone</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"></head><body><main>
+<header><img src="logo.png" alt=""><div><b id="name">Arafat Zone</b><div class="muted">OFFICIAL WEBSITE</div></div></header>
+<img class="banner" src="banner.png" alt="Arafat Zone">
+<p class="muted" id="tag" style="text-align:center;margin-bottom:14px">Premium Apps • One Tap Away</p>
+<div class="social" id="social"></div>
+<h2>APPS</h2><div id="apps"><p class="muted">Loading…</p></div>
+</main>
+<dialog id="dlg"><h3>🔒 আনলক করতে স্টেপগুলো পূরণ করুন</h3><div id="steps"></div><a class="btn" id="dl" rel="noopener">⬇ Download APK</a><button class="btn alt" onclick="dlg.close()">বন্ধ করুন</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),P=['telegram','youtube','tiktok','whatsapp','instagram'];
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const safe=u=>/^https:\/\//i.test(u||'')?u:'';
+const label=p=>({youtube:'YouTube',tiktok:'TikTok',whatsapp:'WhatsApp'}[p]||p[0].toUpperCase()+p.slice(1));
+let cfg={},apps=[];
+function unlock(i){
+  const a=apps[i],list=P.filter(p=>safe(cfg[p]));
+  let left=list.length;
+  const dl=$('dl'),open=()=>{dl.href=safe(a.url);dl.style.opacity=1};
+  dl.removeAttribute('href');dl.style.opacity=.4;$('steps').innerHTML='';
+  list.forEach(p=>{
+    const b=document.createElement('button');b.className='step';
+    b.innerHTML=`<img src="${p}.png" alt=""><span>${label(p)} — Tap to follow</span>`;
+    b.onclick=()=>{window.open(cfg[p],'_blank','noopener');if(b.dataset.x)return;b.dataset.x=1;
+      setTimeout(()=>{b.classList.add('done');b.lastChild.textContent=label(p)+' ✔';if(!--left)open()},5000)};
+    $('steps').append(b);
+  });
+  if(!left)open();
+  $('dlg').showModal();
+}
+(async()=>{
+  try{
+    const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    const s=await db.from('settings').select('data').eq('id',1).maybeSingle();
+    const r=await db.from('apps').select('*').order('id',{ascending:false});
+    if(s.error||r.error)throw 1;
+    cfg=s.data?.data||{};apps=r.data;
+    if(cfg.name){$('name').textContent=cfg.name;document.title=cfg.name}
+    if(cfg.tagline)$('tag').textContent=cfg.tagline;
+    $('social').innerHTML=P.filter(p=>safe(cfg[p])).map(p=>`<a href="${esc(cfg[p])}" target="_blank" rel="noopener"><img src="${p}.png" alt=""><b>${label(p)}</b></a>`).join('');
+    $('apps').innerHTML=apps.map((a,i)=>`<div class="card"><img src="${esc(safe(a.icon)||'logo.png')}" alt=""><h3>${esc(a.name)}</h3><div class="muted">${esc(a.version)}</div><p>${esc(a.description)}</p><button class="btn" onclick="unlock(${i})">VIEW / DOWNLOAD</button></div>`).join('')||'<p class="muted">এখনো কোনো অ্যাপ যোগ করা হয়নি।</p>';
+  }catch(e){$('apps').innerHTML='<p class="muted">ডেটা লোড হয়নি। config.js ও Supabase সেটআপ দেখুন।</p>'}
+})();
+</script></body></html>

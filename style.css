@@ -1,0 +1,27 @@
+:root{--b:#0a84ff;--c:#19d3ff;--bg:#03050c;--card:#0b1226;--line:#1d2c55;--t:#f2f6ff;--m:#8d9bbd;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% -10%,#0b2a66 0,var(--bg) 45%) fixed var(--bg);color:var(--t);font:15px/1.6 'Hind Siliguri',system-ui,sans-serif;padding:16px}
+main{max-width:520px;margin:auto}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+header img{width:44px;height:44px;border-radius:50%;border:1px solid var(--b)}
+.banner{display:block;margin:0 auto 12px;mix-blend-mode:screen}
+.muted{color:var(--m);font-size:13px}
+h2{text-align:center;letter-spacing:4px;margin:28px 0 14px}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.social a,.step{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:10px 14px;width:100%;color:var(--t);font:inherit}
+.social a:first-child{grid-column:1/-1;background:linear-gradient(90deg,#12337a,#2a55c9)}
+.social img,.step img{width:30px;height:30px;border-radius:8px}
+.card{background:linear-gradient(160deg,#14255a,var(--card));border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;margin-bottom:18px;box-shadow:0 0 30px #0a84ff22;animation:up .6s both}
+.card>img{width:96px;height:96px;object-fit:cover;border-radius:22px}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:linear-gradient(90deg,#2447b8,var(--b));color:#fff;font:700 15px inherit;font-family:inherit;text-align:center}
+.btn:disabled{opacity:.4}
+.alt{background:#1a2342}
+dialog{margin:auto;width:min(92vw,420px);background:var(--card);color:var(--t);border:1px solid var(--line);border-radius:22px;padding:20px}
+dialog::backdrop{background:#000c}
+.step{margin-top:10px;border-radius:14px}
+.done{border-color:#22d67a}
+input,textarea{width:100%;margin-top:4px;margin-bottom:10px;padding:11px;border-radius:12px;border:1px solid var(--line);background:#060b18;color:var(--t);font:inherit}
+[hidden]{display:none!important}
