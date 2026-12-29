@@ -83,7 +83,7 @@ h1{font-size:clamp(40px,13vw,62px);font-weight:500;line-height:1.15;background:l
 .center input{width:auto;margin:0 6px 0 0;vertical-align:middle}
 #dl{margin-top:16px}
 html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
-.home{touch-action:pan-y pinch-zoom}
+.home,.home dialog{touch-action:pan-y}
 .home .social a{min-width:0}
 .home .social a b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:360px){.home .social a{gap:7px;padding:9px}.home .social img{width:30px;height:30px}.home .social a:not(.telegram){font-size:13px}}
