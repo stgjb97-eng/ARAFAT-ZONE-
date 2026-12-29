@@ -9,7 +9,7 @@ header img{width:44px;height:44px;border-radius:50%;border:1px solid var(--b)}
 .banner{display:block;margin:0 auto 12px;mix-blend-mode:screen}
 .muted{color:var(--m);font-size:13px}
 h2{text-align:center;letter-spacing:4px;margin:28px 0 14px}
-.social{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.social{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .social a,.step{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:10px 14px;width:100%;color:var(--t);font:inherit}
 .social a:first-child{grid-column:1/-1;background:linear-gradient(90deg,#12337a,#2a55c9)}
 .social img,.step img{width:30px;height:30px;border-radius:8px}
@@ -82,3 +82,8 @@ h1{font-size:clamp(40px,13vw,62px);font-weight:500;line-height:1.15;background:l
 .center label{font-size:13px;color:var(--m)}
 .center input{width:auto;margin:0 6px 0 0;vertical-align:middle}
 #dl{margin-top:16px}
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+.home{touch-action:pan-y pinch-zoom}
+.home .social a{min-width:0}
+.home .social a b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:360px){.home .social a{gap:7px;padding:9px}.home .social img{width:30px;height:30px}.home .social a:not(.telegram){font-size:13px}}

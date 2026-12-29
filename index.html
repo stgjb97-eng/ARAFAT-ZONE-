@@ -1,4 +1,4 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arafat Zone</title><link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Instrument+Serif:ital@1&family=Orbitron:wght@700&display=swap"><link rel="stylesheet" href="style.css"></head><body class="home">
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arafat Zone</title><link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Instrument+Serif:ital@1&family=Orbitron:wght@700&display=swap"><link rel="stylesheet" href="style.css?v=2"></head><body class="home">
 <header class="top"><img src="logo.png" alt=""><div><b><span id="name">Arafat Zone</span> <i class="tick">✓</i></b><div class="muted">OFFICIAL WEBSITE</div></div></header>
 <main>
 <p class="eyebrow">WELCOME TO OUR WEBSITE</p>
@@ -30,7 +30,6 @@ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const safe=u=>/^https:\/\//i.test(u||'')?u:'';
 const label=p=>({youtube:'YouTube',tiktok:'TikTok',whatsapp:'WhatsApp'}[p]||p[0].toUpperCase()+p.slice(1));
 let cfg={},apps=[],turn=0;
-const handle=(p,u)=>{try{const h=new URL(u).pathname.split('/').filter(Boolean).pop()||'';return /^@?[a-z_][\w.]{2,}$/i.test(h)&&!['channel','share','profile.php'].includes(h)?'@'+h.replace('@',''):'Follow us'}catch(e){return 'Follow us'}};
 function unlock(i){
   const a=apps[i],list=P.filter(p=>safe(cfg[p]));
   let left=list.length;
@@ -54,10 +53,13 @@ function unlock(i){
     const s=await db.from('settings').select('data').eq('id',1).maybeSingle();
     const r=await db.from('apps').select('*').order('id',{ascending:true});
     if(s.error||r.error)throw 1;
-    cfg=s.data?.data||{};apps=r.data;
-    if(cfg.name){$('name').textContent=$('title').textContent=document.title=cfg.name;$('jsname').textContent=JSON.stringify(cfg.name)}
+    cfg={...(s.data?.data||{}),
+      telegram:'https://t.me/alltripsandtrick',
+      youtube:'https://youtube.com/@all_update_bd?si=24MIWMoISxViHYXS',
+      tiktok:'https://www.tiktok.com/@abutalha0.20'};
+    apps=r.data;
     if(cfg.tagline)$('tag').textContent=cfg.tagline;
-    $('social').innerHTML=P.filter(p=>safe(cfg[p])).map(p=>`<a class="${p}" href="${esc(cfg[p])}" target="_blank" rel="noopener"><img src="${p}.png" alt=""><span><b>${p==='telegram'?'Join Telegram Channel':label(p)}</b><small>${esc(handle(p,cfg[p]))}</small></span><i>↗</i></a>`).join('');
+    $('social').innerHTML=P.filter(p=>safe(cfg[p])).map(p=>`<a class="${p}" href="${esc(cfg[p])}" target="_blank" rel="noopener"><img src="${p}.png" alt=""><span><b>${p==='telegram'?'Join Telegram Channel':label(p)}</b></span><i>↗</i></a>`).join('');
     if(safe(cfg.video)){$('video').href=cfg.video;$('video').hidden=false}
     $('apps').innerHTML=apps.map((a,i)=>`<div class="row"><img src="${esc(safe(a.icon)||'logo.png')}" alt=""><div><b>${esc(a.name)}</b><small>${esc([a.version,a.description].filter(Boolean).join(' • '))}</small></div><button class="view" onclick="unlock(${i})">VIEW 👁</button></div>`).join('')||'<p class="muted">এখনো কোনো অ্যাপ যোগ করা হয়নি।</p>';
     const joins=['telegram','youtube'].filter(p=>safe(cfg[p]));
