@@ -1,3 +1,2 @@
-// Supabase থেকে পাওয়া দুটি মান এখানে বসান
-const SUPABASE_URL = "PASTE_PROJECT_URL";
-const SUPABASE_KEY = "PASTE_ANON_OR_PUBLISHABLE_KEY"; // secret/service_role key কখনো নয়
+const SUPABASE_URL = "https://jjacyacwvurtasiclcey.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wm2KDVMgutDvxUGTDJsy0Q_Y0pou9t6"
